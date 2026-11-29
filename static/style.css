@@ -71,3 +71,22 @@ footer { text-align: center; padding: 30px; color: var(--muted); font-size: 13px
     .hero h1 { font-size: 30px; }
     .topbar { padding: 16px 20px; }
 }
+.page { max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+.page h1 { font-family: Georgia, "Times New Roman", serif; margin-bottom: 20px; }
+.checkout-grid { display: flex; gap: 28px; align-items: flex-start; }
+.form-card, .summary { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.form-card { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.summary { width: 340px; }
+.form-card label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.form-card input, .form-card select { padding: 11px; border: 1px solid var(--line); border-radius: 8px; font-family: inherit; font-size: 14px; }
+.place-btn { padding: 13px 28px; border: none; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; font-size: 15px; cursor: pointer; }
+.place-btn:hover { background: var(--accent-dark); }
+.error { background: #fdecea; color: #a4281f; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+.receipt { max-width: 420px; margin: 0 auto 24px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+.receipt h1 { text-align: center; margin-bottom: 4px; }
+.receipt hr { border: none; border-top: 1px dashed var(--line); margin: 14px 0; }
+.receipt p { font-size: 14px; margin: 4px 0; }
+.muted { color: var(--muted); }
+.center { text-align: center; }
+@media (max-width: 860px) { .checkout-grid { flex-direction: column; } .summary { width: 100%; } }
+@media print { .no-print { display: none !important; } body { background: #fff; } .receipt { border: none; } }

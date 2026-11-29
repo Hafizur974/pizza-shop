@@ -63,3 +63,15 @@ document.querySelectorAll(".filter").forEach(btn => {
         });
     });
 });
+//
+document.getElementById("checkout").addEventListener("click", () => {
+    const items = Object.keys(cart).map(id => ({
+        id: parseInt(id), name: cart[id].name, price: cart[id].price, qty: cart[id].qty
+    }));
+    if (items.length === 0) {
+        alert("Your cart is empty. Please add some items first.");
+        return;
+    }
+    sessionStorage.setItem("cart", JSON.stringify(items));
+    window.location.href = "/checkout";
+});
