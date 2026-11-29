@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin - Pizza Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Pizza Shop · Admin</div>
+        <nav><a href="{{ url_for('home') }}">View site</a></nav>
+    </header>
+
+    <div class="page">
+        <h1>Dashboard</h1>
+
+        <div class="stats">
+            <div class="stat"><span>Today's revenue</span><strong>${{ "%.2f"|format(stats.today_revenue) }}</strong></div>
+            <div class="stat"><span>Today's orders</span><strong>{{ stats.today_orders }}</strong></div>
+            <div class="stat"><span>Total revenue</span><strong>${{ "%.2f"|format(stats.all_revenue) }}</strong></div>
+            <div class="stat"><span>Total orders</span><strong>{{ stats.all_orders }}</strong></div>
+        </div>
+
+        <h2 class="section-title">All orders</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Time</th><th>Customer</th><th>Phone</th><th>Type</th><th>Payment</th><th>Total</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                    <tr>
+                        <td>{{ o.id }}</td>
+                        <td>{{ o.created_at.strftime("%d %b, %I:%M %p") }}</td>
+                        <td>{{ o.customer_name }}</td>
+                        <td>{{ o.phone }}</td>
+                        <td>{{ o.order_type }}</td>
+                        <td>{{ o.payment_method }}</td>
+                        <td>${{ "%.2f"|format(o.total) }}</td>
+                        <td><a href="{{ url_for('receipt', order_id=o.id) }}">View</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="8" class="empty">No orders yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

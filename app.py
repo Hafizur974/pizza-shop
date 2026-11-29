@@ -87,7 +87,6 @@ def checkout():
     if order_type == "Delivery" and not address:
         return render_template("checkout.html", error="Please enter a delivery address.")
 
-    # দাম ডেটাবেস থেকে নেওয়া হয়, ব্রাউজার থেকে নয় (নিরাপত্তার জন্য)
     order = Order(customer_name=name, phone=phone, address=address,
                   order_type=order_type, payment_method=payment, total=0)
     total = 0
@@ -114,6 +113,20 @@ def receipt(order_id):
     if order is None:
         abort(404)
     return render_template("receipt.html", order=order)
+
+
+@app.route("/admin")
+def admin():
+    orders = Order.query.order_by(Order.created_at.desc()).all()
+    today = datetime.now().date()
+    todays = [o for o in orders if o.created_at.date() == today]
+    stats = {
+        "today_revenue": sum(o.total for o in todays),
+        "today_orders": len(todays),
+        "all_revenue": sum(o.total for o in orders),
+        "all_orders": len(orders),
+    }
+    return render_template("admin.html", orders=orders, stats=stats)
 
 
 with app.app_context():
