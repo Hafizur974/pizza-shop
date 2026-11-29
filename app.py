@@ -1,12 +1,17 @@
 import json
+import os
 from datetime import datetime
+from functools import wraps
 
-from flask import Flask, render_template, request, redirect, url_for, abort
+from flask import (Flask, render_template, request, redirect,
+                   url_for, abort, session, flash)
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///pizza.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "change-this-secret-key-later")
 
 db = SQLAlchemy(app)
 
@@ -40,6 +45,12 @@ class OrderItem(db.Model):
     qty = db.Column(db.Integer, nullable=False)
 
 
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    username = db.Column(db.String(50), unique=True, nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False)
+
+
 def seed_menu():
     if MenuItem.query.count() > 0:
         return
@@ -57,6 +68,23 @@ def seed_menu():
     for name, price, category, desc, image in items:
         db.session.add(MenuItem(name=name, price=price, category=category, desc=desc, image=image))
     db.session.commit()
+
+
+def create_admin():
+    if User.query.count() > 0:
+        return
+    password = os.environ.get("ADMIN_PASSWORD", "ChangeMe123")
+    db.session.add(User(username="admin", password_hash=generate_password_hash(password)))
+    db.session.commit()
+
+
+def login_required(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        if not session.get("user_id"):
+            return redirect(url_for("login"))
+        return f(*args, **kwargs)
+    return wrapper
 
 
 @app.route("/")
@@ -115,7 +143,27 @@ def receipt(order_id):
     return render_template("receipt.html", order=order)
 
 
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        user = User.query.filter_by(username=username).first()
+        if user and check_password_hash(user.password_hash, password):
+            session["user_id"] = user.id
+            return redirect(url_for("admin"))
+        flash("Wrong username or password.")
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("login"))
+
+
 @app.route("/admin")
+@login_required
 def admin():
     orders = Order.query.order_by(Order.created_at.desc()).all()
     today = datetime.now().date()
@@ -132,6 +180,7 @@ def admin():
 with app.app_context():
     db.create_all()
     seed_menu()
+    create_admin()
 
 
 if __name__ == "__main__":
