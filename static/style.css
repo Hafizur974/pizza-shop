@@ -101,3 +101,9 @@ th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--li
 th { color: var(--muted); font-weight: 500; font-size: 13px; }
 td a { color: var(--accent); font-weight: 600; text-decoration: none; }
 .login-card { max-width: 400px; margin: 0 auto; }
+.notice { background: #e8f5e9; color: #1b5e20; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+.menu-form { margin-bottom: 32px; max-width: 520px; }
+.actions { display: flex; gap: 14px; align-items: center; }
+.actions form { margin: 0; }
+.link-danger { background: none; border: none; color: #a4281f; font-weight: 600; cursor: pointer; font-family: inherit; font-size: 14px; padding: 0; }
+.cancel-link { margin-left: 14px; color: var(--muted); text-decoration: none; font-size: 14px; }

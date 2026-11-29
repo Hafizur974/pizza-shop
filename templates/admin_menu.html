@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manage menu - Pizza Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Pizza Shop · Admin</div>
+        <nav>
+            <a href="{{ url_for('admin') }}">Dashboard</a>
+            <a href="{{ url_for('home') }}">View site</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+    </header>
+
+    <div class="page">
+        <h1>Manage menu</h1>
+
+        {% with messages = get_flashed_messages() %}
+            {% for m in messages %}<p class="notice">{{ m }}</p>{% endfor %}
+        {% endwith %}
+
+        <form method="post"
+              action="{% if edit_item %}{{ url_for('admin_menu_edit', item_id=edit_item.id) }}{% else %}{{ url_for('admin_menu_add') }}{% endif %}"
+              class="form-card menu-form">
+            <h2>{% if edit_item %}Edit item{% else %}Add new item{% endif %}</h2>
+            <label>Name
+                <input type="text" name="name" value="{{ edit_item.name if edit_item else '' }}" required>
+            </label>
+            <label>Price ($)
+                <input type="number" step="0.01" min="0" name="price" value="{{ edit_item.price if edit_item else '' }}" required>
+            </label>
+            <label>Category
+                <input type="text" name="category" list="cats" value="{{ edit_item.category if edit_item else '' }}" required>
+                <datalist id="cats"><option value="Pizza"><option value="Sides"><option value="Drinks"></datalist>
+            </label>
+            <label>Description
+                <input type="text" name="desc" value="{{ edit_item.desc if edit_item and edit_item.desc else '' }}">
+            </label>
+            <label>Image file name (inside static/images)
+                <input type="text" name="image" placeholder="e.g. margherita.jpg" value="{{ edit_item.image if edit_item and edit_item.image else '' }}">
+            </label>
+            <div>
+                <button type="submit" class="place-btn">{% if edit_item %}Save changes{% else %}Add item{% endif %}</button>
+                {% if edit_item %}<a href="{{ url_for('admin_menu') }}" class="cancel-link">Cancel</a>{% endif %}
+            </div>
+        </form>
+
+        <h2 class="section-title">Current menu</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Name</th><th>Category</th><th>Price</th><th>Image</th><th></th></tr>
+                </thead>
+                <tbody>
+                    {% for i in items %}
+                    <tr>
+                        <td>{{ i.name }}</td>
+                        <td>{{ i.category }}</td>
+                        <td>${{ "%.2f"|format(i.price) }}</td>
+                        <td>{{ i.image or '-' }}</td>
+                        <td class="actions">
+                            <a href="{{ url_for('admin_menu_edit', item_id=i.id) }}">Edit</a>
+                            <form method="post" action="{{ url_for('admin_menu_delete', item_id=i.id) }}"
+                                  onsubmit="return confirm('Delete this item?');">
+                                <button type="submit" class="link-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="empty">No items yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

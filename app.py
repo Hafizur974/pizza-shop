@@ -176,6 +176,71 @@ def admin():
     }
     return render_template("admin.html", orders=orders, stats=stats)
 
+@app.route("/admin/menu")
+@login_required
+def admin_menu():
+    items = MenuItem.query.order_by(MenuItem.category, MenuItem.name).all()
+    return render_template("admin_menu.html", items=items, edit_item=None)
+
+
+@app.route("/admin/menu/add", methods=["POST"])
+@login_required
+def admin_menu_add():
+    name = request.form.get("name", "").strip()
+    category = request.form.get("category", "").strip()
+    desc = request.form.get("desc", "").strip()
+    image = request.form.get("image", "").strip()
+    try:
+        price = float(request.form.get("price", ""))
+    except ValueError:
+        price = -1
+    if not name or not category or price < 0:
+        flash("Please enter a valid name, category and price.")
+        return redirect(url_for("admin_menu"))
+    db.session.add(MenuItem(name=name, price=price, category=category, desc=desc, image=image))
+    db.session.commit()
+    flash(f"Added {name}.")
+    return redirect(url_for("admin_menu"))
+
+
+@app.route("/admin/menu/<int:item_id>/edit", methods=["GET", "POST"])
+@login_required
+def admin_menu_edit(item_id):
+    item = db.session.get(MenuItem, item_id)
+    if item is None:
+        abort(404)
+    if request.method == "POST":
+        try:
+            price = float(request.form.get("price", ""))
+        except ValueError:
+            price = -1
+        name = request.form.get("name", "").strip()
+        category = request.form.get("category", "").strip()
+        if not name or not category or price < 0:
+            flash("Please enter a valid name, category and price.")
+            return redirect(url_for("admin_menu_edit", item_id=item_id))
+        item.name = name
+        item.category = category
+        item.price = price
+        item.desc = request.form.get("desc", "").strip()
+        item.image = request.form.get("image", "").strip()
+        db.session.commit()
+        flash(f"Updated {item.name}.")
+        return redirect(url_for("admin_menu"))
+    items = MenuItem.query.order_by(MenuItem.category, MenuItem.name).all()
+    return render_template("admin_menu.html", items=items, edit_item=item)
+
+
+@app.route("/admin/menu/<int:item_id>/delete", methods=["POST"])
+@login_required
+def admin_menu_delete(item_id):
+    item = db.session.get(MenuItem, item_id)
+    if item is not None:
+        db.session.delete(item)
+        db.session.commit()
+        flash("Item deleted.")
+    return redirect(url_for("admin_menu"))
+
 
 with app.app_context():
     db.create_all()
