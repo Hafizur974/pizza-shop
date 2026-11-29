@@ -23,9 +23,11 @@ menu = [
      "desc": "Freshly squeezed, no sugar added", "image": "orange-juice.jpg"},
 ]
 
+
 @app.route("/")
 def home():
     return render_template("index.html", menu=menu)
 
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, port=5050)
