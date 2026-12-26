@@ -49,7 +49,7 @@ A full-stack pizza ordering web app built with Python and Flask. Customers can b
    ```
    python app.py
    ```
-6. Open http://localhost:5050 (admin panel: http://localhost:5050/admin, username `admin`)
+6. (admin panel:] (https://pizza-shop-q6it.onrender.com/admin), username `admin` password `ChangeMe123`)
 
 ## Project structure
 
