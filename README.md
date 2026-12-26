@@ -68,7 +68,7 @@ PizzaShop/
 
 | Variable | Description |
 |---|---|
-| `ADMIN_PASSWORD` | Password for the `admin` user |
+| `ADMIN_PASSWORD` | use 'uaserename' admin 'password' ChangeMe123 |
 | `SECRET_KEY` | Secret used to sign login sessions |
 | `PORT` | Server port (set automatically on Render) |
 
