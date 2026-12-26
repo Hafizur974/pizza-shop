@@ -49,7 +49,7 @@ A full-stack pizza ordering web app built with Python and Flask. Customers can b
    ```
    python app.py
    ```
-6. (admin panel:] (https://pizza-shop-q6it.onrender.com/admin), username `admin` password `ChangeMe123`)
+6. [admin panel:] (https://pizza-shop-q6it.onrender.com/admin), username `admin` password `ChangeMe123`)
 
 ## Project structure
 
@@ -68,7 +68,7 @@ PizzaShop/
 
 | Variable | Description |
 |---|---|
-| `ADMIN_PASSWORD` | use 'uaserename' admin 'password' ChangeMe123 |
+| `ADMIN_PASSWORD` | Password for the admin user |
 | `SECRET_KEY` | Secret used to sign login sessions |
 | `PORT` | Server port (set automatically on Render) |
 
@@ -87,4 +87,5 @@ PizzaShop/
 
 ## Author
 
-Hafizur974
+[@Hafizur974](https://github.com/Hafizur974)
+
