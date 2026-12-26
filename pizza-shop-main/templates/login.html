@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin login - Pizza Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Pizza Shop</div>
+        <nav><a href="{{ url_for('home') }}">Back to site</a></nav>
+    </header>
+
+    <div class="page">
+        <form method="post" class="form-card login-card">
+            <h1>Admin login</h1>
+            {% with messages = get_flashed_messages() %}
+                {% for m in messages %}<p class="error">{{ m }}</p>{% endfor %}
+            {% endwith %}
+            <label>Username
+                <input type="text" name="username" required autofocus>
+            </label>
+            <label>Password
+                <input type="password" name="password" required>
+            </label>
+            <button type="submit" class="place-btn">Log in</button>
+        </form>
+    </div>
+</body>
+</html>

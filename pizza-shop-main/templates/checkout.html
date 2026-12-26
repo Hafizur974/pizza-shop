@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checkout - Pizza Shop</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">Pizza Shop</div>
+        <nav><a href="{{ url_for('home') }}">Back to menu</a></nav>
+    </header>
+
+    <div class="page">
+        <h1>Checkout</h1>
+
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+        <div class="checkout-grid">
+            <form method="post" class="form-card" id="checkout-form">
+                <label>Full name
+                    <input type="text" name="name" required>
+                </label>
+                <label>Phone
+                    <input type="tel" name="phone" required>
+                </label>
+
+                <label>Order type
+                    <select name="order_type" id="order-type">
+                        <option value="Pickup">Pickup</option>
+                        <option value="Delivery">Delivery</option>
+                    </select>
+                </label>
+
+                <label id="address-box" style="display:none;">Delivery address
+                    <input type="text" name="address" id="address">
+                </label>
+
+                <label>Payment method
+                    <select name="payment">
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                    </select>
+                </label>
+
+                <input type="hidden" name="cart" id="cart-input">
+                <button type="submit" class="place-btn">Place order</button>
+            </form>
+
+            <aside class="summary">
+                <h2>Order summary</h2>
+                <div id="summary-items"></div>
+                <div class="total"><span>Total</span><strong>$<span id="summary-total">0.00</span></strong></div>
+            </aside>
+        </div>
+    </div>
+
+    <script>
+    let cart = [];
+    try { cart = JSON.parse(sessionStorage.getItem("cart") || "[]"); } catch (e) { cart = []; }
+
+    const box = document.getElementById("summary-items");
+    let total = 0;
+    if (cart.length === 0) {
+        box.innerHTML = '<p class="empty">Your cart is empty. Go back to the menu and add items.</p>';
+    }
+    cart.forEach(i => {
+        total += i.price * i.qty;
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `<span>${i.name} × ${i.qty}</span><span>$${(i.price * i.qty).toFixed(2)}</span>`;
+        box.appendChild(row);
+    });
+    document.getElementById("summary-total").textContent = total.toFixed(2);
+    document.getElementById("cart-input").value = JSON.stringify(cart.map(i => ({id: i.id, qty: i.qty})));
+
+    const type = document.getElementById("order-type");
+    const addrBox = document.getElementById("address-box");
+    type.addEventListener("change", () => {
+        addrBox.style.display = type.value === "Delivery" ? "block" : "none";
+    });
+
+    document.getElementById("checkout-form").addEventListener("submit", () => {
+        sessionStorage.removeItem("cart");
+    });
+    </script>
+</body>
+</html>
