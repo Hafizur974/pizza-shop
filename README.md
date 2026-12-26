@@ -2,7 +2,7 @@
 
 A full-stack pizza ordering web app built with Python and Flask. Customers can browse the menu, add items to a cart and place orders. The shop owner can log in to an admin panel to see orders, track sales and manage the menu.
 
-**Live demo:** https://pizza-shop-wme2.onrender.com
+**Live demo:** https://pizza-shop-q6it.onrender.com/
 
 ## Features
 
